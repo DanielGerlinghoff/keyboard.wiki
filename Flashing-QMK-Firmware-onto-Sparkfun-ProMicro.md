@@ -13,9 +13,9 @@ To make the MCU programmable and appear as a serial device at a COM port in your
 The reset for Pro Micro clones might deviate. Try using this [alternative procedure](https://www.youtube.com/watch?v=GwqlT5Xy4Ng).
 
 # Unsuccessful attempts
-## Using QMK Toolbox
+HEX files can be conveniently generated online, for example with [kbfirmware](https://kbfirmware.com/), where you can explicitly select the MCU in use (ATmega32U4 in our case). However, flashing with QMK toolbox resulted in Windows not recognizing the device
 
-## Flashing from the command line
+# Solution
 
 # Test the firmware
 Before soldering the whole keyboard matrix, I wanted to make sure the keyboard works as intended 
