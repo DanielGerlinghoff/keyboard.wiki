@@ -1,11 +1,16 @@
 There are many tutorials, which tell you how to flash the QMK firmware onto a Sparkfun ProMicro. The [official QMK tutorial](https://docs.qmk.fm/#/newbs_flashing?id=flash-your-keyboard-from-the-command-line) and their [documentation on flashing](https://docs.qmk.fm/#/flashing?id=caterina) are great starting points. Nevertheless, I've been running into problems along the way, causing the whole process to take much longer than I have hoped for. In this guide, I will explain the steps I took to finally get the firmware running and how I resolved the issues I faced along the way.
 
 # The things you need
-On the hardware side, you need the ProMicro and a Micro USB cable. I have used the original from Sparkfun, but there exist plenty of clones as well. Just take not that the behavior (mainly the reset procedure) might differ from the original one.
+On the hardware side, you need the ProMicro and a Micro USB cable. I have used the original from Sparkfun, but there exist plenty of clones as well. Just take not that the behavior might differ from the original one.
 
-The cable was the cause of my first frustration. The ProMicro was not detected by my PC. There wasn't even this sound you would typically hear when plugging in a USB device. Turns out, the majority of Micro USB cables i possess are charging cables and do not transfer actual data. Only after my fourth or so attempt the microcontroller was finally detected as a serial device. **Lesson learned:** Don't use any random cable you can find and make sure it supports data transfer.
+The cable was the cause of my first frustration. The ProMicro was not detected by my PC. There wasn't even this sound you would typically hear when plugging in a USB device. Turns out, the majority of Micro USB cables I possess are charging cables and do not actually transfer data. Only after my fourth or so attempt the microcontroller (MCU) was finally detected. **Lesson learned:** Don't use just any random cable you can find and make sure it supports data transfer.
 
-I flashed the firmware from a Windows 10 computer. 
+I flashed the firmware from a Windows 10 computer. There is no need to install additional drivers. Multiple utilities exist, which can write HEX files into the MCU memory. The most popular being [QMK Toolbox](https://github.com/qmk/qmk_toolbox) and [AVRDUDESS](https://github.com/ZakKemble/AVRDUDESS). As you will see below, they did not work me. I succeeded when compiling and flashing using the [QMK command line interface](https://docs.qmk.fm/#/newbs_getting_started?id=set-up-your-environment).
+
+# Reset to enter the bootloader
+To make the MCU programmable and appear as a serial device at a COM port in your device manager, it needs to enter the bootloader. Following the official Sparkfun [Hookup Guide](https://learn.sparkfun.com/tutorials/pro-micro--fio-v3-hookup-guide/all#ts-reset), this is done by connecting quickly (within 750 ms) the RST and GND pins twice. You are then given 8 seconds to flash the firmware.
+
+The reset for Pro Micro clones might deviate. Try using this [alternative procedure](https://www.youtube.com/watch?v=GwqlT5Xy4Ng).
 
 # Unsuccessful attempts
 ## Using QMK Toolbox
