@@ -13,7 +13,13 @@ To make the MCU programmable and appear as a serial device at a COM port in your
 The reset for Pro Micro clones might deviate. Try using this [alternative procedure](https://www.youtube.com/watch?v=GwqlT5Xy4Ng).
 
 # Unsuccessful attempts
-HEX files can be conveniently generated online, for example with [kbfirmware](https://kbfirmware.com/), where you can explicitly select the MCU in use (ATmega32U4 in our case). However, flashing with QMK toolbox resulted in Windows not recognizing the device
+HEX files can be conveniently generated online, for example with [kbfirmware](https://kbfirmware.com/), where you can explicitly select the MCU in use (ATmega32U4 in our case). However, flashing with QMK toolbox resulted in Windows not recognizing the device:
+
+[[/images/Flashing-QMK-Firmware-onto-Sparkfun-ProMicro/windows_notification.png|USB device not recognised]]
+
+In the device manager, the Pro Micro pops up with as "Unknown USB Device (Device Descriptor Request Failed)":
+
+[[/images/Flashing-QMK-Firmware-onto-Sparkfun-ProMicro/device_manager.png|Unknown USB Device (Device Descriptor Request Failed)]]
 
 # Solution
 
