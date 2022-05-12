@@ -13,7 +13,7 @@ To make the MCU programmable and appear as a serial device at a COM port in your
 The reset for Pro Micro clones might deviate. Try using this [alternative procedure](https://www.youtube.com/watch?v=GwqlT5Xy4Ng).
 
 # Unsuccessful attempts
-HEX files can be conveniently generated online, for example with [kbfirmware](https://kbfirmware.com/), where you can explicitly select the MCU in use (ATmega32U4 in our case). However, flashing with QMK toolbox resulted in Windows not recognizing the device:
+HEX files can be conveniently generated online, for example with [kbfirmware](https://kbfirmware.com/), where you can explicitly select the MCU in use (ATmega32U4 in our case). However, flashing with QMK Toolbox resulted in Windows not recognizing the device:
 
 [[/images/Flashing-QMK-Firmware-onto-Sparkfun-ProMicro/windows_notification.png|USB device not recognised]]
 
@@ -21,7 +21,25 @@ In the device manager, the Pro Micro pops up with as "Unknown USB Device (Device
 
 [[/images/Flashing-QMK-Firmware-onto-Sparkfun-ProMicro/device_manager.png|Unknown USB Device (Device Descriptor Request Failed)]]
 
+And this is in spite of the HEX file being successfully written into the MCU. No error or warning during flashing occurred. In some situations, however, the device was not even able to be programmed. Then QMK Toolbox returned the errors below. In this case
+
+```
+> avrdude.exe: ser_drain(): read error: The I/O operation has been aborted because of either a thread exit or an application request.
+> avrdude.exe: ser_drain(): read error: The I/O operation has been aborted because of either a thread exit or an application request.
+> avrdude.exe: butterfly_recv(): programmer is not responding
+> avrdude.exe: error: programmer did not respond to command: exit bootloader
+```
+
 # Solution
+The Sparkfun Pro Micro comes in two versions: 5 V running at 16 MHz and 3.3 V running at 8 MHz. What version is used in indicated on the backside of the circuit board. QMK tools seem to assume that the 5 V version is in use, while I use 3.3 V.
+
+In order to indicate the reduced clock frequency, a compilation of the firmware from source was required using the QMK command line interface. Refer to the next section for more details. The source files for each keyboard/keymap include the ```rules.mk``` file. In order to set the correct clock frequency, add this line ([Reference](https://github.com/qmk/qmk_firmware/tree/master/keyboards/lets_split#notes-on-using-pro-micro-33v)):
+
+```
+F_CPU = 8000000
+```
+
+After flashing, the Pro Micro got finally recognized as a HID controller.
 
 # Test the firmware
 Before soldering the whole keyboard matrix, I wanted to make sure the keyboard works as intended 
