@@ -25,7 +25,6 @@ And this is in spite of the HEX file being successfully written into the MCU. No
 
 ```
 > avrdude.exe: ser_drain(): read error: The I/O operation has been aborted because of either a thread exit or an application request.
-> avrdude.exe: ser_drain(): read error: The I/O operation has been aborted because of either a thread exit or an application request.
 > avrdude.exe: butterfly_recv(): programmer is not responding
 > avrdude.exe: error: programmer did not respond to command: exit bootloader
 ```
