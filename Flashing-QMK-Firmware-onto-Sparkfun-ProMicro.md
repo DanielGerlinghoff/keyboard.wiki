@@ -40,6 +40,9 @@ F_CPU = 8000000
 
 After flashing, the Pro Micro got finally recognized as a HID controller.
 
-# Test the firmware
-Before soldering the whole keyboard matrix, I wanted to make sure the keyboard works as intended 
+# Testing the firmware
+Before soldering the whole keyboard matrix, I wanted to make sure that both the firmware and the [hand-wiring](https://docs.qmk.fm/#/hand_wire) works as intended. Therefore, I've set up a minimal test on the breadboard with three switches wired as a 2x2 matrix.
+
+
+
 Test by shorting row and col pin. Check out my electrical analysis for more information how the matrix scnanning worrks
