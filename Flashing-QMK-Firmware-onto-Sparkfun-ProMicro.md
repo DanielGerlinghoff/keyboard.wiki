@@ -15,11 +15,11 @@ The reset for Pro Micro clones might deviate. Try using this [alternative proced
 # Unsuccessful attempts
 HEX files can be conveniently generated online, for example with [kbfirmware](https://kbfirmware.com/), where you can explicitly select the MCU in use (ATmega32U4 in our case). However, flashing with QMK Toolbox resulted in Windows not recognizing the device:
 
-[[/images/Flashing-QMK-Firmware-onto-Sparkfun-ProMicro/windows_notification.png|USB device not recognised]]
+[[/images/Flashing-QMK-Firmware-onto-Sparkfun-ProMicro/windows_notification.png | USB device not recognised | width = 300px]]
 
 In the device manager, the Pro Micro pops up with as "Unknown USB Device (Device Descriptor Request Failed)":
 
-[[/images/Flashing-QMK-Firmware-onto-Sparkfun-ProMicro/device_manager.png|Unknown USB Device (Device Descriptor Request Failed)]]
+[[/images/Flashing-QMK-Firmware-onto-Sparkfun-ProMicro/device_manager.png | Unknown USB Device (Device Descriptor Request Failed) | width = 450px]]
 
 And this is in spite of the HEX file being successfully written into the MCU. No error or warning during flashing occurred. In some situations, however, the device was not even able to be programmed. Then QMK Toolbox returned the errors below. In this case
 
